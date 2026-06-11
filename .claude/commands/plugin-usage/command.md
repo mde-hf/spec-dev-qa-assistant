@@ -1,19 +1,21 @@
 ---
 name: /plugin-usage
 argument-hint: 'PLUGIN_NAME [--daily|--weekly|--monthly]'
-description: Track plugin adoption and usage across organization with user details
+description: Track REAL PEOPLE (teammates) using plugins from claude-plugins-marketplace across organization
 mode: single-agent
 ---
 
-# Plugin Usage Tracker
+# Plugin Usage Tracker - Organization-Wide
 
 ## Purpose
-Track **how many different people** used a specific plugin on a daily, weekly, or monthly basis, including **who specifically** used it.
+Track **how many REAL TEAMMATES** used plugins from the [claude-plugins-marketplace](https://github.com/hellofresh/claude-plugins-marketplace) on a daily, weekly, or monthly basis.
+
+**Tracks REAL USERS** (Alice, Bob, Carol, etc.), **NOT project folders**.
 
 **Example**: `/plugin-usage generate-tests` shows:
-- How many users per day/week/month
-- Who specifically used the plugin (user/project names)
-- Total usage counts
+- How many teammates used the plugin
+- Who specifically (real names/emails: alice@hellofresh.com, bob@hellofresh.com)
+- Total usage counts across the org
 - Adoption trends over time
 
 ## Usage
@@ -27,13 +29,19 @@ Track **how many different people** used a specific plugin on a daily, weekly, o
 
 ## Overview
 
-This command answers:
-- ❓ **How many people** used this plugin today/week/month?
-- ❓ **Who specifically** used the plugin? (shows user/project names)
-- ❓ **How many times** was it used in total?
-- ❓ **Which days** had the most users and usage?
-- ❓ **Is adoption growing** week over week?
-- ❓ **Total unique users** and total uses?
+This command answers **organization-wide questions**:
+- ❓ **How many TEAMMATES** used this plugin today/week/month?
+- ❓ **Who specifically** used it? (real names/emails: alice@hellofresh.com)
+- ❓ **How many times** was it used across the org?
+- ❓ **Which days** had the most adoption?
+- ❓ **Is adoption growing** across teams?
+- ❓ **Total unique people** (not projects) and total uses?
+
+**Key Difference from Local Tracking:**
+- ✅ Tracks REAL PEOPLE across organization
+- ✅ Shows alice@hellofresh.com, bob@hellofresh.com
+- ❌ NOT project folders (-Users-sku-Desktop-project1)
+- ❌ NOT local-only usage
 
 ## Workflow
 
@@ -49,63 +57,78 @@ Extract:
 - Plugin name: `generate-tests`
 - Period: `daily` (default) / `weekly` / `monthly`
 
-### PHASE 2: Run Analysis
+### PHASE 2: Check Setup
 
-Execute the tracking script:
+**IMPORTANT**: Before first use, verify organization-wide tracking is configured:
 
 ```bash
-bash ~/.claude/commands/plugin-usage/scripts/track-users.sh \
+# Check if shared storage is accessible
+ls /shared/claude-sessions/
+
+# Or check environment variable
+echo $CLAUDE_SHARED_SESSIONS
+```
+
+If NOT configured, see `ORG-SETUP.md` for setup instructions.
+
+### PHASE 3: Run Analysis
+
+Execute the org-wide tracking script:
+
+```bash
+bash ~/.claude/commands/plugin-usage/scripts/track-users-org.sh \
   PLUGIN_NAME \
-  PERIOD
+  PERIOD \
+  DATA_SOURCE
 ```
 
 The script will:
-1. Scan all users' session files
-2. Extract plugin usage timestamps
-3. Count unique users per day/week/month
-4. Generate report with user details
+1. Detect shared session storage (or warn if local-only)
+2. Scan all teammates' session files
+3. Extract user identities (email/name from git config)
+4. Count unique PEOPLE (not projects) per day/week/month
+5. Generate report with real user details
 
-### PHASE 3: Display Results
+### PHASE 4: Display Results
 
-Show the output in a formatted way.
+Show the output in a formatted way with **REAL USER NAMES**.
 
-**Example output for daily:**
+**Example output for daily (Organization-Wide):**
 
 ```
-👥 Tracking User Adoption: generate-tests
+👥 Tracking Plugin Usage Across Organization: generate-tests
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Period: daily
 
-📂 Scanning: /Users/sku/.claude/projects
-
+📂 Data source: /shared/claude-sessions
 🔍 Scanning session files...
-✅ Scanned 18 user directories
+✅ Scanned 24 user directories
 ✅ Found 12 users who used generate-tests
 
 📅 Daily User Count & Usage:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   2026-04-30:  1 users,   2 uses
-    👤 Users: user-alice
+    👤 Users: alice@hellofresh.com
   2026-05-13:  1 users,   1 uses
-    👤 Users: user-bob
+    👤 Users: bob@hellofresh.com
   2026-05-20:  3 users,   8 uses
-    👤 Users: user-alice, user-bob, user-carol
+    👤 Users: alice@hellofresh.com, bob@hellofresh.com, carol@hellofresh.com
   2026-05-21:  4 users,  12 uses
-    👤 Users: user-alice, user-bob, user-dave, user-eve
+    👤 Users: alice@hellofresh.com, bob@hellofresh.com, dave@hellofresh.com, eve@hellofresh.com
   2026-05-22:  3 users,   7 uses
-    👤 Users: user-bob, user-carol, user-dave
+    👤 Users: bob@hellofresh.com, carol@hellofresh.com, dave@hellofresh.com
   2026-05-23:  2 users,   4 uses
-    👤 Users: user-alice, user-eve
+    👤 Users: alice@hellofresh.com, eve@hellofresh.com
   2026-05-28:  5 users,  15 uses
-    👤 Users: user-alice, user-bob, user-carol, user-dave, user-frank
+    👤 Users: alice@hellofresh.com, bob@hellofresh.com, carol@hellofresh.com, dave@hellofresh.com, frank@hellofresh.com
   2026-05-29:  6 users,  18 uses
-    👤 Users: user-alice, user-bob, user-carol, user-dave, user-eve, user-grace
+    👤 Users: alice@hellofresh.com, bob@hellofresh.com, carol@hellofresh.com, dave@hellofresh.com, eve@hellofresh.com, grace@hellofresh.com
   2026-05-30:  4 users,  10 uses
-    👤 Users: user-bob, user-dave, user-frank, user-grace
+    👤 Users: bob@hellofresh.com, dave@hellofresh.com, frank@hellofresh.com, grace@hellofresh.com
   2026-06-01:  3 users,   6 uses
-    👤 Users: user-alice, user-carol, user-eve
+    👤 Users: alice@hellofresh.com, carol@hellofresh.com, eve@hellofresh.com
   2026-06-02:  8 users,  25 uses
-    👤 Users: user-alice, user-bob, user-carol, user-dave, user-eve, user-frank, user-grace, user-henry
+    👤 Users: alice@hellofresh.com, bob@hellofresh.com, carol@hellofresh.com, dave@hellofresh.com, eve@hellofresh.com, frank@hellofresh.com, grace@hellofresh.com, henry@hellofresh.com
 
 📊 Summary:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

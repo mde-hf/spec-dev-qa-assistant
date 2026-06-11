@@ -66,7 +66,7 @@ That's it! 🎉
 | `/document-tests` | Generate interactive HTML test coverage dashboard with visual gap analysis |
 | `/dev-risk-analysis` | Analyze developer quality metrics and risk scores by squad or JIRA project |
 | `/pr-review` | Deep PR code review with Conventional Comments and 2-why hard gate discipline |
-| `/plugin-usage` | Track plugin adoption and usage across organization with user details |
+| `/plugin-usage` | Track real teammates using plugins from claude-plugins-marketplace (org-wide, requires setup) |
 | `/verify-ac` | Interactively verify each acceptance criterion |
 | `/post-to-jira` | Post verification results to JIRA ticket (auto-prompted after verify) |
 | `/figma-ac-extractor` | Extract user flow ACs from Figma designs |
@@ -253,7 +253,7 @@ Automate X-Ray test creation:
 - `document-tests/` - Interactive test coverage dashboard
 - `dev-risk-analysis/` - Developer risk analysis and quality metrics
 - `pr-review/` - Deep PR code review with Conventional Comments
-- `plugin-usage/` - Track plugin adoption and usage across organization
+- `plugin-usage/` - Track real teammates using plugins from claude-plugins-marketplace (org-wide)
 - `post-to-jira/` - JIRA integration
 - `figma-ac-extractor/` - Figma integration
 - `ac-quality-trends/` - Quality metrics

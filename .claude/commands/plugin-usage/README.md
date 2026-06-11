@@ -1,18 +1,35 @@
-# Plugin Usage Tracker
+# Plugin Usage Tracker - Organization-Wide
 
-> Track plugin adoption and usage across your organization
+> Track REAL TEAMMATES using plugins from claude-plugins-marketplace across HelloFresh
 
 ## 🎯 What It Does
 
-**Plugin Usage Tracker** helps you understand plugin adoption by tracking:
+**Plugin Usage Tracker** helps you understand plugin adoption by tracking **REAL PEOPLE**, not project folders:
 
-- 👥 **How many different people** used a plugin
-- 📊 **Who specifically** used it (user/project identifiers)
-- 🔢 **How many times** it was used
+- 👥 **How many TEAMMATES** used a plugin (alice@hellofresh.com, bob@hellofresh.com)
+- 📊 **Who specifically** used it (real names/emails, NOT project folders)
+- 🔢 **How many times** it was used across the organization
 - 📅 **Daily, weekly, or monthly** breakdowns
 - 📈 **Adoption trends** over time
 
-## 🚀 Quick Start
+**Key Feature**: Tracks actual people (Alice, Bob, Carol), not "-Users-sku-Desktop-project1" folders!
+
+## ⚠️ IMPORTANT: First-Time Setup
+
+**Before using this command**, you MUST configure organization-wide tracking:
+
+See **[ORG-SETUP.md](./ORG-SETUP.md)** for complete setup instructions.
+
+**Quick check**: Do you see other teammates' data?
+
+```bash
+ls /shared/claude-sessions/
+# Should show: alice@hellofresh.com/, bob@hellofresh.com/, etc.
+```
+
+If not, follow the setup guide first!
+
+## 🚀 Quick Start (After Setup)
 
 ```bash
 # Daily report (default)
@@ -25,25 +42,33 @@
 /plugin-usage generate-tests --monthly
 ```
 
-## 📊 Example Output
+## 📊 Example Output (Organization-Wide)
 
 ```
-👥 Tracking User Adoption: generate-tests
+👥 Tracking Plugin Usage Across Organization: generate-tests
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Period: daily
 
+📂 Data source: /shared/claude-sessions
+✅ Scanned 24 user directories
+✅ Found 12 users who used generate-tests
+
 📅 Daily User Count & Usage:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  2026-06-11:  3 users,  18 uses
-    👤 Users: project-a, project-b, project-c
+  2026-06-11:  8 users,  45 uses
+    👤 Users: alice@hellofresh.com, bob@hellofresh.com, carol@hellofresh.com, 
+              dave@hellofresh.com, eve@hellofresh.com, frank@hellofresh.com,
+              grace@hellofresh.com, henry@hellofresh.com
 
 📊 Summary:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  Total unique users: 12
+  Total unique users: 12 real teammates ✅
   Total uses: 716
   Date range: 2026-05-13 to 2026-06-11
   Active days: 14
 ```
+
+**Notice**: Real email addresses (alice@hellofresh.com), NOT project folders!
 
 ## 🎯 Key Features
 
@@ -85,29 +110,35 @@ Period: daily
 
 ## 📂 Data Source
 
-Scans Claude Code session files in `~/.claude/projects/` to count unique users per plugin per time period.
+Scans **shared session storage** to count REAL TEAMMATES across the organization.
 
-### Organization Setup (Ideal)
+### Required: Organization-Wide Setup
 
-For org-wide tracking, set up shared session storage:
+This command REQUIRES shared session storage to work properly:
 
 ```bash
-# Option 1: Shared NFS mount
-~/.claude/config.json:
-{
-  "sessionsPath": "/shared/claude-sessions/$USER"
-}
-
-# Option 2: Periodic sync
-rsync -av ~/.claude/projects/ /shared/claude-sessions/$USER/
+# Shared storage structure:
+/shared/claude-sessions/
+├── alice@hellofresh.com/projects/    ← Alice's sessions
+├── bob@hellofresh.com/projects/      ← Bob's sessions
+├── carol@hellofresh.com/projects/    ← Carol's sessions
+└── dave@hellofresh.com/projects/     ← Dave's sessions
 ```
 
-### Fallback (Current)
+### Setup Guide
 
-Without shared sessions:
-- Scans local `~/.claude/projects/` only
-- Shows your usage patterns
-- Still useful for personal tracking
+**See [ORG-SETUP.md](./ORG-SETUP.md) for complete instructions** on:
+- Shared network storage setup
+- Cloud storage setup (S3, GCS)
+- User sync configuration
+- Privacy & security considerations
+
+### Local-Only Fallback
+
+If shared storage is NOT configured:
+- ⚠️ Command will warn you
+- ❌ Will only show YOUR usage (not useful for org tracking)
+- ✅ Pushes you to set up proper org-wide tracking
 
 ## 💡 Use Cases
 
