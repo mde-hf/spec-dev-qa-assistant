@@ -1,22 +1,23 @@
 ---
 name: /plugin-usage
 argument-hint: 'PLUGIN_NAME [--daily|--weekly|--monthly]'
-description: Track REAL PEOPLE (teammates) using plugins from claude-plugins-marketplace across organization
+description: Track test files created by Claude plugins across organization via GitHub
 mode: single-agent
 ---
 
-# Plugin Usage Tracker - Organization-Wide
+# Plugin Usage Tracker - Test File Creation
 
 ## Purpose
-Track **how many REAL TEAMMATES** used plugins from the [claude-plugins-marketplace](https://github.com/hellofresh/claude-plugins-marketplace) on a daily, weekly, or monthly basis.
+Track **how many TEST FILES** were created by the `/generate-tests` plugin from [claude-plugins-marketplace](https://github.com/hellofresh/claude-plugins-marketplace) across your organization.
 
-**Tracks REAL USERS** (Alice, Bob, Carol, etc.), **NOT project folders**.
+**Tracks TEST FILE OUTPUT** (150 test files created), **NOT command invocations** (768 times run).
 
 **Example**: `/plugin-usage generate-tests` shows:
-- How many teammates used the plugin
-- Who specifically (real names/emails: alice@hellofresh.com, bob@hellofresh.com)
-- Total usage counts across the org
-- Adoption trends over time
+- How many developers created test files with Claude
+- Who specifically (GitHub usernames: alice, bob, carol)
+- How many test files were created (e.g., 189 files)
+- Which repositories had tests added
+- Trends over time
 
 ## Usage
 
@@ -29,19 +30,20 @@ Track **how many REAL TEAMMATES** used plugins from the [claude-plugins-marketpl
 
 ## Overview
 
-This command answers **organization-wide questions**:
-- ❓ **How many TEAMMATES** used this plugin today/week/month?
-- ❓ **Who specifically** used it? (real names/emails: alice@hellofresh.com)
-- ❓ **How many times** was it used across the org?
-- ❓ **Which days** had the most adoption?
-- ❓ **Is adoption growing** across teams?
-- ❓ **Total unique people** (not projects) and total uses?
+This command answers **organization-wide questions about TEST FILES CREATED**:
+- ❓ **How many TEST FILES** were created with Claude this week/month?
+- ❓ **Who specifically** created them? (GitHub users: alice, bob, carol)
+- ❓ **How many files** vs how many times command was run?
+- ❓ **Which repositories** had Claude-generated tests added?
+- ❓ **Is test creation growing** across teams?
+- ❓ **Total unique developers** and total test files created?
 
-**Key Difference from Local Tracking:**
-- ✅ Tracks REAL PEOPLE across organization
-- ✅ Shows alice@hellofresh.com, bob@hellofresh.com
-- ❌ NOT project folders (-Users-sku-Desktop-project1)
-- ❌ NOT local-only usage
+**Key Tracking Method:**
+- ✅ Scans GitHub for merged PRs with test files
+- ✅ Counts actual FILES created (e.g., 189 test files)
+- ✅ Identifies Claude-generated via markers in commits
+- ❌ NOT counting command invocations (e.g., 768 runs)
+- ❌ NOT local-only data
 
 ## Workflow
 
