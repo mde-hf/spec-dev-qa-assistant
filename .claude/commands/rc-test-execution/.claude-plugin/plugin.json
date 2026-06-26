@@ -1,0 +1,35 @@
+{
+  "name": "rc-test-execution",
+  "displayName": "RC Test Execution Automation",
+  "description": "Automate RC Test Execution creation and cloning with automatic Xray test linking for weekly mobile testing cycles",
+  "version": "2.0.0",
+  "author": {
+    "name": "QA Automation Team",
+    "email": "qa-team@hellofresh.com",
+    "tribe": "quality-engineering",
+    "squad": "qa-automation"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hellofresh/claude-plugins-marketplace"
+  },
+  "keywords": [
+    "xray",
+    "test-execution",
+    "jira",
+    "qa",
+    "testing",
+    "mobile",
+    "automation",
+    "rc-testing"
+  ],
+  "category": "testing",
+  "skills": [
+    "skills/create-rc-execution",
+    "skills/clone-rc-execution"
+  ],
+  "requirements": {
+    "jiraAccess": true,
+    "tools": ["jq"]
+  }
+}
