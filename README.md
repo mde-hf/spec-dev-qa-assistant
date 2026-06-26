@@ -63,6 +63,8 @@ That's it! 🎉
 | `/generate-e2e-tests` | Generate automated tests (Web: Playwright/Cypress, Mobile: Maestro/Detox) |
 | `/create-test-user` | Create US test users in staging environment via backend APIs |
 | `/generate-xray-tests` | Generate X-Ray test cases directly from JIRA ticket acceptance criteria |
+| `/create-rc-execution` | Create RC Test Execution ticket and auto-link tests from Xray folders |
+| `/clone-rc-execution` | Clone an existing RC Test Execution for the next testing cycle |
 | `/document-tests` | Generate interactive HTML test coverage dashboard with visual gap analysis |
 | `/dev-risk-analysis` | Analyze developer quality metrics and risk scores by squad or JIRA project |
 | `/pr-review` | Deep PR code review with Conventional Comments and 2-why hard gate discipline |
@@ -249,6 +251,8 @@ Automate X-Ray test creation:
 - `verify-ac/` - Interactive verification
 - `generate-e2e-tests/` - Test generation
 - `generate-xray-tests/` - X-Ray test case generation from JIRA ACs
+- `create-test-user/` - Test user creation via backend APIs
+- `rc-test-execution/` - RC Test Execution creation and cloning for weekly testing cycles
 - `document-tests/` - Interactive test coverage dashboard
 - `dev-risk-analysis/` - Developer risk analysis and quality metrics
 - `pr-review/` - Deep PR code review with Conventional Comments
@@ -410,6 +414,44 @@ npx playwright test
 → Generated dashboard: ~/hellofresh-web/.dev-risk-analysis/index.html
 → Squad Average Score: 82/100
 → Top Risk: Legacy code changes (3 critical areas)
+```
+
+### Example 6: Create RC Test Execution
+
+```bash
+# Create a new RC Test Execution from scratch
+/create-rc-execution
+
+→ Squad name? Cart
+→ Platform (iOS/Android)? iOS
+→ Build number? 23.15
+
+✓ Located folder: Test Repository/CMA Alliance/Cart/iOS RC Test Cases/
+✓ Found 8 RC tests: WACQA-201, WACQA-202, WACQA-203, ...
+✓ Created Test Execution: WACQA-650 "RC 23.15 - Cart - iOS"
+✓ Linked 8 tests to execution
+
+📋 Test Execution created: https://hellofresh.atlassian.net/browse/WACQA-650
+Tests linked: 8 total
+Status: TO DO (ready for execution)
+```
+
+### Example 7: Clone RC Test Execution
+
+```bash
+# Clone an existing execution for the next testing cycle
+/clone-rc-execution WACQA-650
+
+✓ Fetched WACQA-650: RC 23.15 - Cart - iOS
+✓ Found 8 linked tests
+✓ Detected: Squad=Cart, Platform=iOS, Build=23.15
+
+→ New build number? 23.18
+
+✓ Created cloned execution: WACQA-675 "RC 23.18 - Cart - iOS"
+✓ Copied 8 tests from WACQA-650
+
+📋 Cloned execution: https://hellofresh.atlassian.net/browse/WACQA-675
 ```
 
 ---

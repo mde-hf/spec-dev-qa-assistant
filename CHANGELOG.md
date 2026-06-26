@@ -2,6 +2,40 @@
 
 All notable changes to the Spec Dev QA Assistant project.
 
+## [v2.4.0] - June 26, 2026
+
+### Added
+- **RC Test Execution Management**: New commands for weekly RC testing automation
+  - `/create-rc-execution` - Create RC Test Execution tickets with auto-linked tests from Xray folders
+    - Prompts for squad, platform (iOS/Android), and build number
+    - Scans Xray Test Repository for matching test cases in squad folders
+    - Creates Test Execution in WACQA project with format: `RC [BUILD] - [SQUAD] - [PLATFORM]`
+    - Automatically links all tests found in the squad's RC test folder
+  - `/clone-rc-execution` - Clone existing RC Test Executions for the next testing cycle
+    - Takes ticket key as input (e.g., WACQA-632)
+    - Extracts all linked tests and metadata from original execution
+    - Prompts for new build number and optional squad/platform updates
+    - Creates new Test Execution with same tests but updated metadata
+    - Preserves test order and maintains full traceability
+  - Credentials management with automatic JIRA/Xray authentication
+  - Smart folder navigation in Xray Test Repository
+  - Comprehensive error handling and validation
+  - Saves 5+ minutes per execution vs manual creation
+
+### Documentation
+- Added `/create-rc-execution` and `/clone-rc-execution` to README Available Commands table
+- Added RC execution examples in README (Example 6 & 7)
+- Included `rc-test-execution/` in What's Included section
+- Comprehensive SKILL.md documentation for both commands with workflow details
+
+### Benefits
+- **Time Saving**: 30 seconds vs 5+ minutes manual execution creation
+- **Consistency**: Same tests every week with no risk of missing tests
+- **Traceability**: Links to previous executions for historical tracking
+- **Accuracy**: No manual test selection errors
+
+---
+
 ## [v2.3.0] - May 4, 2026
 
 ### Added
